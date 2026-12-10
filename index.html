@@ -1,1 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17251f">
+  <title>Chess Master</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">STRATEGI • KONSENTRASI • TAKTIK</p>
+        <h1>♟ Chess Master</h1>
+        <p class="subtitle">Permainan catur klasik untuk mengasah strategi.</p>
+      </div>
+      <div class="top-actions">
+        <button id="newGameBtn" class="btn primary">＋ Game Baru</button>
+        <button id="undoBtn" class="btn">↶ Undo Langkah</button>
+        <button id="flipBtn" class="btn">⇅ Balik Papan</button>
+      </div>
+    </header>
 
+    <section class="game-layout">
+      <section class="board-panel">
+        <div class="player-strip">
+          <div class="player-avatar">♚</div>
+          <div><strong id="blackName">Hitam</strong><small id="blackCaptured">Belum ada bidak termakan</small></div>
+          <span id="blackTurn" class="turn-pill">Menunggu</span>
+        </div>
+        <div class="board-wrap">
+          <div id="chessboard" class="chessboard" role="grid" aria-label="Papan catur"></div>
+        </div>
+        <div class="player-strip bottom">
+          <div class="player-avatar">♔</div>
+          <div><strong id="whiteName">Putih</strong><small id="whiteCaptured">Belum ada bidak termakan</small></div>
+          <span id="whiteTurn" class="turn-pill active">Jalan</span>
+        </div>
+        <div class="mobile-actions">
+          <button id="mobileUndo" class="btn">↶ Undo</button>
+          <button id="mobileFlip" class="btn">⇅ Balik</button>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="card status-card">
+          <p class="eyebrow">STATUS PERMAINAN</p>
+          <h2 id="statusTitle">Giliran Putih</h2>
+          <p id="statusText">Pilih salah satu bidak untuk melihat langkah legal.</p>
+          <div class="status-line"><span class="dot"></span><span id="turnText">Putih sedang bermain</span></div>
+        </section>
+
+        <section class="card settings-card">
+          <h3>Pengaturan permainan</h3>
+          <label for="modeSelect">Mode permainan</label>
+          <select id="modeSelect">
+            <option value="local">2 Pemain (Lokal)</option>
+            <option value="bot">Lawan Bot</option>
+          </select>
+          <label for="difficultySelect">Tingkat kesulitan bot</label>
+          <select id="difficultySelect">
+            <option value="easy">Mudah</option>
+            <option value="medium" selected>Sedang</option>
+            <option value="hard">Sulit</option>
+          </select>
+          <p class="hint">Dalam mode bot, kamu bermain sebagai Putih dan bot sebagai Hitam.</p>
+        </section>
+
+        <section class="card history-card">
+          <div class="section-heading"><h3>Riwayat langkah</h3><span id="moveCount">0 langkah</span></div>
+          <div id="moveHistory" class="move-history"><p class="empty">Belum ada langkah.</p></div>
+        </section>
+
+        <section class="card captured-card">
+          <h3>Bidak yang termakan</h3>
+          <div class="captured-row"><strong>Putih mengambil</strong><span id="whiteTakes">—</span></div>
+          <div class="captured-row"><strong>Hitam mengambil</strong><span id="blackTakes">—</span></div>
+        </section>
+
+        <section class="legend">
+          <span><i class="legend-selected"></i> Dipilih</span>
+          <span><i class="legend-legal"></i> Langkah legal</span>
+          <span><i class="legend-last"></i> Langkah terakhir</span>
+          <span><i class="legend-check"></i> Raja skak</span>
+        </section>
+      </aside>
+    </section>
+    <footer>Chess Master • HTML, CSS & Vanilla JavaScript</footer>
+  </main>
+
+  <dialog id="promotionDialog" class="promotion-dialog">
+    <h3>Promosi pion</h3>
+    <p>Pilih bidak pengganti pion:</p>
+    <div id="promotionChoices" class="promotion-choices"></div>
+  </dialog>
+  <dialog id="newGameDialog" class="confirm-dialog">
+    <h3>Mulai permainan baru?</h3>
+    <p>Permainan saat ini akan direset.</p>
+    <div class="dialog-actions">
+      <button id="cancelNewGame" class="btn">Batal</button>
+      <button id="confirmNewGame" class="btn primary">Mulai Baru</button>
+    </div>
+  </dialog>
+  <script src="js/script.js"></script>
+</body>
+</html>
